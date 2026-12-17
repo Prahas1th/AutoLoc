@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
@@ -42,4 +43,45 @@ public class Client {
 
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Reservation> reservations = new ArrayList<>();
+=======
+package fr.ece.autoloc.domain;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "client")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Client {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idClient;
+
+    @Column(nullable = false, length = 80)
+    private String nom;
+
+    @Column(nullable = false, length = 80)
+    private String prenom;
+
+    @Column(nullable = false, unique = true, length = 120)
+    private String email;
+
+    @Column(length = 30)
+    private String telephone;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String numPermis;
+
+    @Column(nullable = false)
+    private LocalDate dateInscription;
+>>>>>>> bd689af1d05414425fc257dab4532a7f0f91abab
 }

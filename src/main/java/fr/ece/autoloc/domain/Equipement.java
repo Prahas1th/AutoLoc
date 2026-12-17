@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
@@ -26,4 +27,28 @@ public class Equipement {
 
     @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     private Set<Vehicule> vehicules = new HashSet<>();
+=======
+package fr.ece.autoloc.domain;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "equipement")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Equipement {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idEquipement;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String libelle;
+>>>>>>> bd689af1d05414425fc257dab4532a7f0f91abab
 }
